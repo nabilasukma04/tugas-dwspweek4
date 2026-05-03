@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Library</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Outfit', sans-serif;
+      background: url('https://wallsneedlove.com/cdn/shop/products/w0574_1s_Off-white-beige-art-deco-fountain-motif-wallpaper-Miami-Deco_Repeating-Pattern-Sample-1.jpg?v=1753802910');
+      background-size: cover;
+      color: #d4af37;
+      overflow-x: hidden;
+    }
+
+    /* ENTRY SCREEN */
+    .entry {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(0,0,0,0.9) 40%, rgba(0,0,0,1) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 999;
+      animation: fadeIn 1.5s ease;
+    }
+
+    .entry img {
+      width: 200px;
+      margin-bottom: 20px;
+      opacity: 0.9;
+      filter: drop-shadow(0 0 10px gold);
+    }
+
+    .entry button {
+      padding: 12px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(45deg, #d4af37, #fff0a5);
+      color: black;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .entry button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px gold;
+    }
+
+    /* MAIN CONTENT */
+    .content {
+      display: none;
+      animation: fadeIn 2s ease;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px;
+      background: rgba(0,0,0,0.7);
+    }
+
+    header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      letter-spacing: 2px;
+    }
+
+    header p {
+      font-size: 16px;
+      opacity: 0.8;
+    }
+
+    table {
+      width: 90%;
+      margin: 40px auto;
+      border-collapse: collapse;
+      background: rgba(0,0,0,0.85);
+      border-radius: 12px;
+      overflow: hidden;
+      animation: slideUp 1.5s ease;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+    }
+
+    th {
+      background: #d4af37;
+      color: black;
+    }
+
+    tr:nth-child(even) {
+      background: rgba(255,255,255,0.05);
+    }
+
+    tr:hover {
+      background: rgba(212,175,55,0.25);
+      transition: 0.3s;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: rgba(0,0,0,0.7);
+      font-size: 14px;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    @keyframes slideUp {
+      from {transform: translateY(50px); opacity: 0;}
+      to {transform: translateY(0); opacity: 1;}
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- ENTRY SCREEN -->
+<div class="entry" id="entry">
+  <h1 style="font-family: 'Cormorant Garamond', serif; font-size: 42px; margin-bottom: 10px;">Welcome</h1>
+  <p style="opacity:0.8; margin-bottom: 25px;">Enter the library of timeless knowledge</p>
+  <button onclick="enterLibrary()">Enter Library</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="content" id="content">
+
+<header>
+  <h1>Golden Archive Library</h1>
+  <p>A digital space for knowledge, inspiration, and timeless stories</p>
+</header>
+
+<div style="width:90%; margin:20px auto; text-align:center;">
+  <input type="text" id="searchInput" placeholder="Search books..." style="width:60%; padding:12px; border-radius:25px; border:none; outline:none; font-family:'Outfit', sans-serif;">
+</div>
+
+<table>
+  <tr>
+    <th>No</th>
+    <th>Title</th>
+    <th>Author</th>
+    <th>Category</th>
+  </tr>
+
+  <tr><td>1</td><td>Fatima al-Fihri: Chronicles of Great Muslim Women<br><img src="https://covers.openlibrary.org/b/title/Fatima%20al-Fihri%20Chronicles%20of%20Great%20Muslim%20Women-L.jpg" width="60"></td><td>Amal Alexander</td><td>Biography</td></tr>
+  <tr><td>2</td><td>The Light That Awakens: The Life of Fatima al-Fihri<br><img src="https://covers.openlibrary.org/b/title/The%20Light%20That%20Awakens-L.jpg" width="60"></td><td>John Broughton</td><td>Biography</td></tr>
+  <tr><td>3</td><td>Fatima al-Fihri: The Founder of the World’s First University<br><img src="https://covers.openlibrary.org/b/title/Fatima%20al-Fihri%20Founder-L.jpg" width="60"></td><td>Maryam Yousaf</td><td>History</td></tr>
+  <tr><td>4</td><td>Womankind: Fatima al-Fihri<br><img src="https://covers.openlibrary.org/b/title/Womankind%20Fatima%20al-Fihri-L.jpg" width="60"></td><td>Aaliya Tar Mahomed</td><td>Inspiration</td></tr>
+  <tr><td>5</td><td>Great Women of Islam<br><img src="https://covers.openlibrary.org/b/title/Great%20Women%20of%20Islam-L.jpg" width="60"></td><td>Mahmood Ahmad Ghadanfar</td><td>History</td></tr>
+  <tr><td>7</td><td>Companions of the Prophet (Women Series)<br>
+<img src="https://covers.openlibrary.org/b/title/Companions%20of%20the%20Prophet-L.jpg" width="60"></td><td>Abdul Wahid Hamid</td><td>Religion</td></tr>
+
+<tr><td>8</td><td>The Women of Madina<br>
+<img src="https://covers.openlibrary.org/b/title/The%20Women%20of%20Madina-L.jpg" width="60"></td><td>Muhammad Ali Qutb</td><td>History</td></tr>
+
+<tr><td>9</td><td>Daughters of Another Path<br>
+<img src="https://covers.openlibrary.org/b/title/Daughters%20of%20Another%20Path-L.jpg" width="60"></td><td>Carol Anway</td><td>Social</td></tr>
+
+<tr><td>10</td><td>Women of Paradise<br>
+<img src="https://covers.openlibrary.org/b/title/Women%20of%20Paradise-L.jpg" width="60"></td><td>Mahdi Mohammad Hussein</td><td>Religion</td></tr>
+
+<tr><td>11</td><td>The Mothers of the Believers<br>
+<img src="https://covers.openlibrary.org/b/title/The%20Mothers%20of%20the%20Believers-L.jpg" width="60"></td><td>Mahmood Ahmad Ghadanfar</td><td>Religion</td></tr>
+
+<tr><td>12</td><td>Women in the Qur’an, Traditions, and Interpretation<br>
+<img src="https://covers.openlibrary.org/b/title/Women%20in%20the%20Quran-L.jpg" width="60"></td><td>Barbara Freyer Stowasser</td><td>Academic</td></tr>
+
+<tr><td>13</td><td>The Tale of Princess Fatima, Warrior Woman<br>
+<img src="https://covers.openlibrary.org/b/title/Princess%20Fatima%20Warrior-L.jpg" width="60"></td><td>Melanie Magidow</td><td>Fiction</td></tr>
+
+<tr><td>14</td><td>20 Mighty Muslim Heroes<br>
+<img src="https://covers.openlibrary.org/b/title/20%20Mighty%20Muslim%20Heroes-L.jpg" width="60"></td><td>Tamara Haque</td><td>Children</td></tr>
+
+<tr><td>15</td><td>Nana Asma’u: Scholar and Teacher<br>
+<img src="https://covers.openlibrary.org/b/title/Nana%20Asma%20Scholar-L.jpg" width="60"></td><td>Womankind Series</td><td>Biography</td></tr>
+
+<tr><td>16</td><td>Fatemeh is Fatemeh<br>
+<img src="https://covers.openlibrary.org/b/title/Fatemeh%20is%20Fatemeh-L.jpg" width="60"></td><td>Ali Shariati</td><td>Philosophy</td></tr>
+
+<tr><td>17</td><td>The Veil and the Male Elite<br>
+<img src="https://covers.openlibrary.org/b/title/The%20Veil%20and%20the%20Male%20Elite-L.jpg" width="60"></td><td>Fatima Mernissi</td><td>Social</td></tr>
+
+<tr><td>18</td><td>Women’s Rebellion and Islamic Memory<br>
+<img src="https://covers.openlibrary.org/b/title/Womens%20Rebellion%20Islamic%20Memory-L.jpg" width="60"></td><td>Fatima Mernissi</td><td>Social</td></tr>
+
+<tr><td>19</td><td>Islam and Democracy<br>
+<img src="https://covers.openlibrary.org/b/title/Islam%20and%20Democracy-L.jpg" width="60"></td><td>Fatima Mernissi</td><td>Politics</td></tr>
+
+<tr><td>20</td><td>Muslim Women in World History<br>
+<img src="https://covers.openlibrary.org/b/title/Muslim%20Women%20in%20World%20History-L.jpg" width="60"></td><td>Amira El-Azhary Sonbol</td><td>History</td></tr>
+
+</table>
+
+<footer>
+  <p>"Knowledge is light, and light never fades"</p>
+</footer>
+
+</div>
+
+<script>
+  function enterLibrary() {
+    document.getElementById('entry').style.display = 'none';
+    document.getElementById('content').style.display = 'block';
+  }
+
+  const searchInput = document.getElementById('searchInput');
+  searchInput.addEventListener('keyup', function() {
+    const filter = searchInput.value.toLowerCase();
+    const rows = document.querySelectorAll('table tr:not(:first-child)');
+
+    rows.forEach(row => {
+      const text = row.innerText.toLowerCase();
+      row.style.display = text.includes(filter) ? '' : 'none';
+    });
+  });
+</script>
+
+</body>
+</html>
