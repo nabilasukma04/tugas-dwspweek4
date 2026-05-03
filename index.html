@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nabila Digital Library</title>
+
+<style>
+body{
+  margin:0;
+  font-family: 'Poppins', sans-serif;
+  background:#f5f5f5;
+  color:#222;
+}
+
+/* ANIMATION */
+.fade{
+  animation:fadeIn 1.2s ease;
+}
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* WELCOME */
+#welcome{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#000,#444);
+  color:white;
+  text-align:center;
+}
+.box{
+  max-width:500px;
+}
+.box h1{
+  font-size:30px;
+}
+.box p{
+  color:#ddd;
+}
+.box button{
+  margin-top:20px;
+  padding:12px 25px;
+  border:none;
+  border-radius:20px;
+  background:white;
+  cursor:pointer;
+}
+
+/* DASHBOARD */
+#dash{display:none;}
+
+/* HEADER */
+header{
+  text-align:center;
+  padding:25px;
+  background:#222;
+  color:white;
+}
+
+/* CONTAINER */
+.container{
+  width:90%;
+  margin:auto;
+  margin-top:30px;
+}
+
+/* SEARCH */
+.search{
+  text-align:center;
+  margin-bottom:20px;
+}
+.search input{
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+/* BOOK GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:white;
+  border-radius:10px;
+  padding:10px;
+  text-align:center;
+  box-shadow:0 5px 10px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+.card:hover{
+  transform:translateY(-5px);
+}
+
+/* IMAGE */
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:8px;
+}
+
+/* TITLE */
+.card h3{
+  font-size:14px;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:15px;
+  margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME -->
+<div id="welcome">
+  <div class="box fade">
+    <h1>Welcome to the Digital Library</h1>
+    <p>
+      This platform is designed to help users explore, manage, and understand book collections easily.  
+      Libraries are not only places for reading, but also centers of knowledge and learning.
+    </p>
+    <button onclick="enter()">Enter Library</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dash">
+
+<header class="fade">
+  <h1>Harry Potter Collection</h1>
+  <p>A learning resource in literature and imagination</p>
+</header>
+
+<div class="container fade">
+
+<div class="search">
+  <input type="text" id="search" placeholder="Search book..." onkeyup="searchBook()">
+</div>
+
+<div class="grid" id="bookGrid">
+
+<div class="card">
+<img src="https://covers.openlibrary.org/b/id/7984916-L.jpg">
+<h3>Sorcerer's Stone (1997)</h3>
+<p>J.K. Rowling</p>
+</div>
+
+<div class="card">
+<img src="https://covers.openlibrary.org/b/id/8231856-L.jpg">
+<h3>Chamber of Secrets (1998)</h3>
+<p>J.K. Rowling</p>
+</div>
+
+<div class="card">
+<img src="https://covers.openlibrary.org/b/id/8221251-L.jpg">
+<h3>Prisoner of Azkaban (1999)</h3>
+<p>J.K. Rowling</p>
+</div>
+
+<div class="card">
+<img src="https://covers.openlibrary.org/b/id/8231990-L.jpg">
+<h3>Goblet of Fire (2000)</h3>
+<p>J.K. Rowling</p>
+</div>
+
+<div class="card">
+<img src="https://covers.openlibrary.org/b/id/8235116-L.jpg">
+<h3>Order of the Phoenix (2003)</h3>
+<p>J.K. Rowling</p>
+</div>
+
+<div class="card">
+<img src="https://covers.openlibrary.org/b/id/8232001-L.jpg">
+<h3>Half-Blood Prince (2005)</h3>
+<p>J.K. Rowling</p>
+</div>
+
+<div class="card">
+<img src="https://covers.openlibrary.org/b/id/8231996-L.jpg">
+<h3>Deathly Hallows (2007)</h3>
+<p>J.K. Rowling</p>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 Nabila Digital Library
+</footer>
+
+</div>
+
+<script>
+function enter(){
+  document.getElementById("welcome").style.display="none";
+  document.getElementById("dash").style.display="block";
+}
+
+function searchBook(){
+  let input=document.getElementById("search").value.toLowerCase();
+  let cards=document.querySelectorAll(".card");
+
+  cards.forEach(card=>{
+    let title=card.innerText.toLowerCase();
+    card.style.display=title.includes(input)?"":"none";
+  });
+}
+</script>
+
+</body>
+</html>
